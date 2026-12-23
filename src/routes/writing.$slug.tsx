@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Shell } from "@/components/site/shell";
-import { PERSON_ID, Schema, SITE } from "@/components/site/schema";
+import { SITE } from "@/components/site/schema";
 import { getPost } from "@/lib/posts";
 
 export const Route = createFileRoute("/writing/$slug")({
@@ -35,17 +35,6 @@ function Essay() {
   const post = Route.useLoaderData();
   return (
     <Shell>
-      <Schema
-        extra={[
-          {
-            "@type": "Article",
-            headline: post.title,
-            datePublished: post.date,
-            author: { "@id": PERSON_ID },
-            mainEntityOfPage: `${SITE}/writing/${post.slug}`,
-          },
-        ]}
-      />
       <article className="wrap max-w-3xl py-16 md:py-24">
         <p className="label-kicker">
           <Link to="/writing">Writing</Link>

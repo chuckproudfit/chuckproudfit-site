@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro, Shell } from "@/components/site/shell";
-import { PERSON_ID, Schema, SITE } from "@/components/site/schema";
+import { SITE } from "@/components/site/schema";
 
 export const Route = createFileRoute("/books")({
   head: () => ({
@@ -20,20 +20,6 @@ export const Route = createFileRoute("/books")({
 function Books() {
   return (
     <Shell>
-      <Schema
-        extra={[
-          {
-            "@type": "Book",
-            name: "BIZNISTRY: Transforming Lives Through Enterprise",
-            author: { "@id": PERSON_ID },
-          },
-          {
-            "@type": "Book",
-            name: "Citywide Workplace Ministry in a Box",
-            author: { "@id": PERSON_ID },
-          },
-        ]}
-      />
       <PageIntro
         kicker="Books"
         title={

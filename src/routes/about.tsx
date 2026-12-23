@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro, Shell } from "@/components/site/shell";
-import { PERSON_ID, Schema, SITE } from "@/components/site/schema";
+import { PERSON_ID, SITE } from "@/components/site/schema";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -17,51 +17,9 @@ export const Route = createFileRoute("/about")({
   component: About,
 });
 
-const faq = {
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Who is Chuck Proudfit?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Chuck Proudfit is the founder and president of SKILLSOURCE, a consultancy he started in 1995, and the founder of At Work On Purpose, a Cincinnati-based workplace ministry he started in 2003. He helps leaders and cities put faith to work.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where did Chuck Proudfit study?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Harvard University, where the public biographies say he studied organizational development and pioneered the school’s undergraduate organizational development curriculum. This site does not publish Harvard Business School. That affiliation is not confirmed.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What does deployed, not just employed mean?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "God has not only employed people in the workplace. He has deployed them. Everyone at work has a position. Spiritually, God has given a platform.",
-      },
-    },
-  ],
-};
-
 function About() {
   return (
     <Shell>
-      <Schema
-        extra={[
-          faq,
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-              { "@type": "ListItem", position: 2, name: "About", item: `${SITE}/about` },
-            ],
-          },
-        ]}
-      />
       <PageIntro
         kicker="About"
         title={
