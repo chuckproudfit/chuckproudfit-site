@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro, Shell } from "@/components/site/shell";
-import { Schema, SITE } from "@/components/site/schema";
+import { SITE } from "@/components/site/schema";
 
 export const Route = createFileRoute("/media")({
   head: () => ({
@@ -27,7 +27,6 @@ const clips = [
 function Media() {
   return (
     <Shell>
-      <Schema />
       <PageIntro
         kicker="Media"
         title={

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/site/shell";
-import { Schema, SITE } from "@/components/site/schema";
+import { SITE } from "@/components/site/schema";
 import { posts } from "@/lib/posts";
 
 export const Route = createFileRoute("/")({
@@ -21,17 +21,6 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <Shell>
-      <Schema
-        extra={[
-          {
-            "@type": "WebSite",
-            "@id": `${SITE}/#website`,
-            url: `${SITE}/`,
-            name: "Chuck Proudfit",
-            publisher: { "@id": "https://chuckproudfit.com/#person" },
-          },
-        ]}
-      />
       <section className="wrap grid items-end gap-12 py-16 md:grid-cols-12 md:py-24">
         <div className="md:col-span-7">
           <p className="label-kicker">Founder, SKILLSOURCE®</p>

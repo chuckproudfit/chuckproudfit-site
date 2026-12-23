@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro, Shell } from "@/components/site/shell";
-import { Schema, SITE } from "@/components/site/schema";
+import { SITE } from "@/components/site/schema";
 import { posts } from "@/lib/posts";
 
 export const Route = createFileRoute("/writing")({
@@ -20,7 +20,6 @@ export const Route = createFileRoute("/writing")({
 function Writing() {
   return (
     <Shell>
-      <Schema />
       <PageIntro
         kicker="Writing"
         title={
