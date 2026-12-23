@@ -11,6 +11,9 @@ export const Route = createRootRoute({
       { title: "Chuck Proudfit" },
       { name: "description", content: "Chuck Proudfit helps leaders and cities put faith to work." },
       { name: "theme-color", content: "#f6f3ee" },
+      // v1.0: keep pages out of search indexes. Remove these two tags to open indexing.
+      { name: "robots", content: "noindex, nofollow, nosnippet, noimageindex" },
+      { name: "googlebot", content: "noindex, nofollow, nosnippet, noimageindex" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

@@ -175,6 +175,16 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            // v1.0: emit X-Robots-Tag on HTML and static assets. Nitro writes
+            // these headers into the Vercel output config. Remove this rule
+            // (and the matching vercel.json header) to open indexing.
+            routeRules: {
+              "/**": {
+                headers: {
+                  "X-Robots-Tag": "noindex, nofollow, nosnippet, noimageindex",
+                },
+              },
+            },
           }),
         ]
       : []),
