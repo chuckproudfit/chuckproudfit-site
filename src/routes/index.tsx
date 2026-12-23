@@ -13,7 +13,20 @@ export const Route = createFileRoute("/")({
           "Chuck Proudfit helps leaders and cities put faith to work: strong leaders, healthy cultures, and working Christians who are deployed, not just employed.",
       },
     ],
-    links: [{ rel: "canonical", href: `${SITE}/` }],
+    links: [
+      { rel: "canonical", href: `${SITE}/` },
+      {
+        rel: "preload",
+        as: "image",
+        href: "/images/chuck-proudfit-headshot.webp",
+        type: "image/webp",
+        imageSrcSet:
+          "/images/chuck-proudfit-headshot-800.webp 800w, /images/chuck-proudfit-headshot.webp 1024w",
+        imageSizes:
+          "(min-width: 768px) calc((min(1120px, 100vw - 2.5rem) - 3rem) * 5 / 12), calc(100vw - 2.5rem)",
+        fetchPriority: "high",
+      },
+    ],
   }),
   component: Home,
 });
@@ -49,13 +62,18 @@ function Home() {
           </div>
         </div>
         <aside className="md:col-span-5">
-          <div className="flex aspect-[4/5] flex-col justify-between rounded-card bg-ink p-8 text-accent-ink">
-            <p className="label-kicker text-accent-ink/60">Portrait</p>
-            <p className="font-serif text-7xl leading-none md:text-8xl">CP</p>
-            <p className="max-w-[16rem] text-sm text-accent-ink/70">
-              Headshot pending. [ASK CHUCK]
-            </p>
-          </div>
+          <img
+            src="/images/chuck-proudfit-headshot.webp"
+            srcSet="/images/chuck-proudfit-headshot-800.webp 800w, /images/chuck-proudfit-headshot.webp 1024w"
+            sizes="(min-width: 768px) calc((min(1120px, 100vw - 2.5rem) - 3rem) * 5 / 12), calc(100vw - 2.5rem)"
+            width={1024}
+            height={1024}
+            alt="Chuck Proudfit"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="aspect-[4/5] w-full rounded-card object-cover object-top"
+          />
         </aside>
       </section>
 
