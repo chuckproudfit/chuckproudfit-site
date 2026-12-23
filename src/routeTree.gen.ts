@@ -18,6 +18,7 @@ import { Route as MediaRouteImport } from './routes/media'
 import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as WritingRouteImport } from './routes/writing'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const WritingRoute = WritingRouteImport.update({
   path: '/writing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WritingSlugRoute = WritingSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/podcast': typeof PodcastRoute
   '/speaking': typeof SpeakingRoute
   '/writing': typeof WritingRouteWithChildren
+  '/api/contact': typeof ApiContactRoute
   '/writing/$slug': typeof WritingSlugRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/podcast': typeof PodcastRoute
   '/speaking': typeof SpeakingRoute
   '/writing': typeof WritingRouteWithChildren
+  '/api/contact': typeof ApiContactRoute
   '/writing/$slug': typeof WritingSlugRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/podcast': typeof PodcastRoute
   '/speaking': typeof SpeakingRoute
   '/writing': typeof WritingRouteWithChildren
+  '/api/contact': typeof ApiContactRoute
   '/writing/$slug': typeof WritingSlugRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/podcast'
     | '/speaking'
     | '/writing'
+    | '/api/contact'
     | '/writing/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/podcast'
     | '/speaking'
     | '/writing'
+    | '/api/contact'
     | '/writing/$slug'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/podcast'
     | '/speaking'
     | '/writing'
+    | '/api/contact'
     | '/writing/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   PodcastRoute: typeof PodcastRoute
   SpeakingRoute: typeof SpeakingRoute
   WritingRoute: typeof WritingRouteWithChildren
+  ApiContactRoute: typeof ApiContactRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WritingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/writing/$slug': {
       id: '/writing/$slug'
       path: '/$slug'
@@ -255,6 +275,7 @@ const rootRouteChildren: RootRouteChildren = {
   PodcastRoute: PodcastRoute,
   SpeakingRoute: SpeakingRoute,
   WritingRoute: WritingRouteWithChildren,
+  ApiContactRoute: ApiContactRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
