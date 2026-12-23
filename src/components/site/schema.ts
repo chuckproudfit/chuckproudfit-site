@@ -4,6 +4,7 @@ export const SITE = "https://chuckproudfit.com";
 export const PERSON_ID = `${SITE}/#person`;
 export const WEBSITE_ID = `${SITE}/#website`;
 export const OG_IMAGE = `${SITE}/og.jpg`;
+export const HEADSHOT_IMAGE = `${SITE}/images/chuck-proudfit-headshot.webp`;
 
 const SKILLSOURCE_ID = `${SITE}/#skillsource`;
 const AWOP_ID = `${SITE}/#awop`;
@@ -64,7 +65,7 @@ const person: JsonLd = {
     "Founder, At Work On Purpose",
     "President of the Board, At Work On Purpose",
   ],
-  image: { "@id": `${SITE}/#og-image` },
+  image: HEADSHOT_IMAGE,
   alumniOf: { "@id": HARVARD_ID },
   award: "BBB Torch Award for business ethics",
   knowsAbout: [
